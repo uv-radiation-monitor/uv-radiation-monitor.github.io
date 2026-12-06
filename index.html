@@ -1,40 +1,38 @@
 <!--
 ==================================================
- تعديل الشاشة الترحيبية - 3 خطوات
+ تعديل الشاشة الترحيبية (النسخة 2)
 ==================================================
- 1) CSS: احذف كل الأسطر من  #splash{...}  إلى  .sp-d{...}  بالكود القديم
-    (داخل <style>)، وحط مكانها الجزء "CSS" أدناه.
- 2) HTML: احذف  <div id="splash"> ... </div>  القديم كله (من أول السطر
-    الي يبدأ بـ <div id="splash"> لين قبل <div class="top">)، وحط مكانه
-    الجزء "HTML" أدناه، ومباشرة بعده جزء "SCRIPT".
- 3) لا تغيّر أي شي ثاني.
+ اعمل نفس الخطوات السابقة، لكن بدّل القديم بهذا:
+ 1) CSS: احذف كل الأسطر من  #splash{...}  إلى  .sp-name{...}
+    (أو إلى .sp-d{...} إذا لسه ما حطيت النسخة الأولى)، وحط مكانها جزء CSS.
+ 2) HTML: احذف  <div id="splash"> ... </div>  كله، وحط جزء HTML مكانه.
+ 3) السكربت (الي بالآخر) خليه موجود مرة وحدة بعد الـ splash، لا تكرره.
 
- ملاحظة: جزء SCRIPT يغلق الشاشة الترحيبية بعد 6 ثواني أو عند الضغط عليها،
- حتى لو الكود الأساسي علق. إذا بعدها تظهر صفحة فارغة، فالمشكلة بباقي الكود.
+ التغييرات:
+ - انحذفت الجملة العلمية الي بين مؤشر UV وشريط التحميل.
+ - انحذفت حركة التكبير والتصغير (حلقات الشمس وحركة ظهور الشعارات).
+ - الشاشة صارت موزعة على طول الصفحة كاملة، وكل شي واضح بدون فراغات كبيرة.
+ - الشاشة الترحيبية تمنع التكبير بالأصابع (zoom) وأنت عليها.
 ==================================================
 -->
 
 
 <!-- ================= CSS ================= -->
 <style>
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 36%,#4e73df 0%,#2b3f8f 46%,#1e2a5a 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transition:opacity .6s;overflow:auto}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:99;background:radial-gradient(circle at 50% 36%,#4e73df 0%,#2b3f8f 46%,#1e2a5a 100%);color:#fff;text-align:center;transition:opacity .6s;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 #splash.out{opacity:0;pointer-events:none}
-.sp-in{max-width:380px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;margin:auto}
+.sp-in{height:100%;max-width:400px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:calc(14px + env(safe-area-inset-top,0px)) 22px calc(14px + env(safe-area-inset-bottom,0px))}
 
 .sp-logos{display:flex;justify-content:center;gap:16px}
-.sp-logos img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:18px;padding:5px;animation:pop .7s both}
-.sp-logos img+img{animation-delay:.15s}
-@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.sp-logos img{width:clamp(64px,11vh,96px);height:clamp(64px,11vh,96px);object-fit:contain;background:#fff;border-radius:18px;padding:5px}
 
-.sp-t{font-size:1.5rem;font-weight:800;line-height:1.3;margin-top:4px}
-.sp-e{opacity:.8;font-size:.95rem;margin-top:-10px}
+.sp-head{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sp-t{font-size:clamp(1.3rem,3.6vh,1.7rem);font-weight:800;line-height:1.3}
+.sp-e{opacity:.8;font-size:clamp(.88rem,2.2vh,1.05rem)}
 
-/* الشمس */
-.sp-sun{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;margin:4px 0}
-.sp-sun::before,.sp-sun::after{content:"";position:absolute;inset:18px;border-radius:50%;border:2px solid rgba(246,194,62,.55);animation:ring 2.6s ease-out infinite}
-.sp-sun::after{animation-delay:1.3s}
-@keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.7);opacity:0}}
-.sp-sun svg{width:84px;height:84px;position:relative;filter:drop-shadow(0 0 14px rgba(246,194,62,.65))}
+/* الشمس (بدون تكبير/تصغير، الأشعة تدور فقط) */
+.sp-sun{width:clamp(96px,17vh,150px);height:clamp(96px,17vh,150px);display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,rgba(246,194,62,.28) 0%,rgba(246,194,62,0) 70%)}
+.sp-sun svg{width:78%;height:78%;filter:drop-shadow(0 0 14px rgba(246,194,62,.6))}
 .sp-sun g{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -43,27 +41,19 @@
 .sp-scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(to right,#1cc88a 0 27%,#f6c23e 27% 54%,#fd7e14 54% 72%,#e74a3b 72% 90%,#8b5cf6 90% 100%)}
 .sp-mk{position:absolute;top:-6px;left:0;width:6px;height:22px;margin-left:-3px;border-radius:4px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);animation:mk 3.2s ease-in-out infinite alternate}
 @keyframes mk{to{left:100%}}
-.sp-sl{display:flex;justify-content:space-between;font-size:.7rem;opacity:.8;margin-top:8px}
-
-/* جمل علمية تتبدل */
-.sp-fact{position:relative;width:100%;height:66px}
-.sp-fact div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:0;animation:fct 9s infinite}
-.sp-fact div:nth-child(2){animation-delay:3s}
-.sp-fact div:nth-child(3){animation-delay:6s}
-.sp-fact b{font-size:.95rem;font-weight:700}
-.sp-fact span{font-size:.78rem;opacity:.8;direction:ltr}
-@keyframes fct{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.sp-sl{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85;margin-top:8px}
 
 /* شريط التحميل */
+.sp-load{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .sp-bar{width:100%;height:6px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
 .sp-bar i{display:block;height:100%;width:0;background:#f6c23e;border-radius:9px;animation:fill 4.5s ease-out forwards}
 @keyframes fill{to{width:92%}}
-.sp-l{font-size:.85rem;opacity:.9;margin-top:-6px}
+.sp-l{font-size:.88rem;opacity:.9}
 
 /* الجزء السفلي */
-.sp-d{width:100%;font-size:.78rem;opacity:.9;line-height:1.8;margin-top:6px}
+.sp-d{width:100%;font-size:clamp(.78rem,1.9vh,.9rem);opacity:.92;line-height:1.8}
 .sp-line{width:64px;height:2px;background:#f6c23e;border-radius:2px;margin:10px auto}
-.sp-name{font-size:1.2rem;font-weight:800;letter-spacing:.06em;color:#ffd86b;direction:ltr}
+.sp-name{font-size:clamp(1.15rem,3vh,1.45rem);font-weight:800;letter-spacing:.06em;color:#ffd86b;direction:ltr}
 </style>
 
 
@@ -72,10 +62,10 @@
 
 <div class="sp-logos"><img src="IMG_20261124_111457_608.jpg" alt=""><img src="IMG_20261124_111439_814.jpg" alt=""></div>
 
-<div>
+<div class="sp-head">
 <div class="sp-t">مراقب الأشعة فوق البنفسجية</div>
-</div>
 <div class="sp-e">UV Radiation Monitor</div>
+</div>
 
 <div class="sp-sun"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="#f6c23e"/><g stroke="#f6c23e" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6"/></g></svg></div>
 
@@ -84,14 +74,10 @@
 <div class="sp-sl"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
 </div>
 
-<div class="sp-fact">
-<div><b>الأشعة فوق البنفسجية جزء من ضوء الشمس لا تراه العين</b><span>UV is part of sunlight that the eye cannot see</span></div>
-<div><b>UVA وUVB وUVC: ثلاثة أنواع بتأثيرات مختلفة</b><span>UVA, UVB and UVC: three types, different effects</span></div>
-<div><b>عندما يتجاوز المؤشر 8 تصبح الحماية ضرورية</b><span>Above index 8, protection is essential</span></div>
-</div>
-
+<div class="sp-load">
 <div class="sp-bar"><i></i></div>
 <div class="sp-l">جاري التحميل... Loading</div>
+</div>
 
 <div class="sp-d">
 قسم هندسة تقنيات الأجهزة الطبية<br>
@@ -103,7 +89,7 @@
 </div></div>
 
 
-<!-- ================= SCRIPT (حطه مباشرة بعد الـ splash) ================= -->
+<!-- ================= SCRIPT (حطه مرة وحدة بعد الـ splash) ================= -->
 <script>
 (function(){
   var s=document.getElementById("splash");

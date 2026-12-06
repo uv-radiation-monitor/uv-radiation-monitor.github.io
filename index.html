@@ -1,230 +1,114 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UV Monitor | قياس الأشعة فوق البنفسجية</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<!--
+==================================================
+ تعديل الشاشة الترحيبية - 3 خطوات
+==================================================
+ 1) CSS: احذف كل الأسطر من  #splash{...}  إلى  .sp-d{...}  بالكود القديم
+    (داخل <style>)، وحط مكانها الجزء "CSS" أدناه.
+ 2) HTML: احذف  <div id="splash"> ... </div>  القديم كله (من أول السطر
+    الي يبدأ بـ <div id="splash"> لين قبل <div class="top">)، وحط مكانه
+    الجزء "HTML" أدناه، ومباشرة بعده جزء "SCRIPT".
+ 3) لا تغيّر أي شي ثاني.
+
+ ملاحظة: جزء SCRIPT يغلق الشاشة الترحيبية بعد 6 ثواني أو عند الضغط عليها،
+ حتى لو الكود الأساسي علق. إذا بعدها تظهر صفحة فارغة، فالمشكلة بباقي الكود.
+==================================================
+-->
+
+
+<!-- ================= CSS ================= -->
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--bd:#e3e8f2;--tx:#1f2a44;--mut:#6b7a99;--ac:#4e73df;--ok:#1cc88a;--warn:#f6c23e;--bad:#e74a3b;--sh:0 2px 10px rgba(31,42,68,.07)}
-:root[data-theme=dark]{--bg:#0f1626;--card:#182138;--bd:#263252;--tx:#e8eefc;--mut:#93a0bf;--ac:#6f90f0;--sh:none}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
-.top{background:linear-gradient(135deg,#1e2a5a,#4e73df);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}
-.org{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.org img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:14px;padding:3px;flex:none}
-.org div{text-align:center;font-size:.74rem;line-height:1.6;font-weight:600}
-.org b{display:block;font-size:.88rem}
-.wrap{max-width:720px;margin:0 auto;padding:14px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-h1{font-size:1.2rem;margin:0;font-weight:800}
-h1 small{display:block;font-size:.74rem;color:var(--mut);font-weight:400}
-.btns{display:flex;gap:6px}
-.btns button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;cursor:pointer}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:var(--sh)}
-.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:700;border-radius:10px;padding:8px;cursor:pointer}
-.tabs button.on{background:var(--ac);color:#fff}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
-.ib{border-inline-start:5px solid var(--sc,var(--ac))}
-h2{font-size:.95rem;margin:0 0 8px;color:var(--ac)}
-.st{display:flex;align-items:center;gap:8px;font-size:.85rem;padding:10px 14px}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mut)}
-.hero{text-align:center;border:2px solid var(--lv,var(--bd))}
-.ring{position:relative;width:220px;height:220px;margin:0 auto}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.val{font-size:3.4rem;font-weight:800;line-height:1;color:var(--lv,var(--mut))}
-.u{font-size:.75rem;color:var(--mut)}
-.lvl{display:inline-block;margin-top:10px;padding:4px 20px;border-radius:99px;background:var(--lv,var(--mut));color:#fff;font-weight:700}
-.msg{margin:8px 0 0;color:var(--mut);font-size:.9rem}
-.alarm{animation:p 1s infinite}
-@keyframes p{50%{box-shadow:0 0 0 10px rgba(231,74,59,.25)}}
-.g{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:600px){.g{grid-template-columns:repeat(3,1fr)}}
-.sc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
-.sc>div:first-child{flex:1}
-.lab{font-size:.74rem;font-weight:800;color:var(--sc,var(--ac))}
-.sc b{display:block;font-size:1.5rem;line-height:1.3}
-.ic{font-size:1.9rem}
-.pb{height:8px;background:var(--bd);border-radius:9px;margin-top:6px;overflow:hidden}
-.pb i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s}
-.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tip{background:rgba(78,115,223,.07);border:2px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;font-size:.8rem;line-height:1.45}
-.tip i{display:block;font-style:normal;font-size:2.3rem;line-height:1.2;margin-bottom:4px}
-.tip.o{border-color:var(--ok)}.tip.w{border-color:var(--warn)}.tip.b{border-color:var(--bad)}
-.spark{width:100%;height:90px}
-.leg{display:flex;flex-direction:column;gap:6px;font-size:.85rem}
-.leg div,.li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;margin-bottom:6px}
-.leg i.k,.chip{width:14px;height:14px;border-radius:5px;flex:none;margin-top:5px;display:block}
-.li>i{font-style:normal;font-size:1.3rem;line-height:1.4}
-.hero2{text-align:center}
-.hero2 svg{width:100%;max-width:260px}
-footer{text-align:center;color:var(--mut);font-size:.75rem;padding:6px 0 16px}
-#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#1e2a5a,#4e73df);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 36%,#4e73df 0%,#2b3f8f 46%,#1e2a5a 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transition:opacity .6s;overflow:auto}
 #splash.out{opacity:0;pointer-events:none}
-.sp-in{max-width:360px;width:100%}
-.sp-logos{display:flex;justify-content:center;gap:16px;margin-bottom:22px}
-.sp-logos img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:18px;padding:5px;animation:pop .7s both}
+.sp-in{max-width:380px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;margin:auto}
+
+.sp-logos{display:flex;justify-content:center;gap:16px}
+.sp-logos img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:18px;padding:5px;animation:pop .7s both}
 .sp-logos img+img{animation-delay:.15s}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-.sp-t{font-size:1.5rem;font-weight:800;line-height:1.3}
-.sp-e{opacity:.8;font-size:.95rem;margin:2px 0 16px}
-.sp-sun svg{width:64px;height:64px}
-.sp-sun g{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+
+.sp-t{font-size:1.5rem;font-weight:800;line-height:1.3;margin-top:4px}
+.sp-e{opacity:.8;font-size:.95rem;margin-top:-10px}
+
+/* الشمس */
+.sp-sun{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;margin:4px 0}
+.sp-sun::before,.sp-sun::after{content:"";position:absolute;inset:18px;border-radius:50%;border:2px solid rgba(246,194,62,.55);animation:ring 2.6s ease-out infinite}
+.sp-sun::after{animation-delay:1.3s}
+@keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.sp-sun svg{width:84px;height:84px;position:relative;filter:drop-shadow(0 0 14px rgba(246,194,62,.65))}
+.sp-sun g{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sp-bar{height:6px;background:rgba(255,255,255,.25);border-radius:9px;margin:18px auto 8px;overflow:hidden}
-.sp-bar i{display:block;height:100%;width:0;background:#f6c23e;border-radius:9px;animation:fill 2.4s ease-out forwards}
-@keyframes fill{to{width:100%}}
-.sp-l{font-size:.85rem;opacity:.9}
-.sp-d{font-size:.78rem;opacity:.85;margin-top:22px;line-height:1.7}
+
+/* مؤشر UV */
+.sp-scale-w{width:100%;direction:ltr}
+.sp-scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(to right,#1cc88a 0 27%,#f6c23e 27% 54%,#fd7e14 54% 72%,#e74a3b 72% 90%,#8b5cf6 90% 100%)}
+.sp-mk{position:absolute;top:-6px;left:0;width:6px;height:22px;margin-left:-3px;border-radius:4px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);animation:mk 3.2s ease-in-out infinite alternate}
+@keyframes mk{to{left:100%}}
+.sp-sl{display:flex;justify-content:space-between;font-size:.7rem;opacity:.8;margin-top:8px}
+
+/* جمل علمية تتبدل */
+.sp-fact{position:relative;width:100%;height:66px}
+.sp-fact div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:0;animation:fct 9s infinite}
+.sp-fact div:nth-child(2){animation-delay:3s}
+.sp-fact div:nth-child(3){animation-delay:6s}
+.sp-fact b{font-size:.95rem;font-weight:700}
+.sp-fact span{font-size:.78rem;opacity:.8;direction:ltr}
+@keyframes fct{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+
+/* شريط التحميل */
+.sp-bar{width:100%;height:6px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:#f6c23e;border-radius:9px;animation:fill 4.5s ease-out forwards}
+@keyframes fill{to{width:92%}}
+.sp-l{font-size:.85rem;opacity:.9;margin-top:-6px}
+
+/* الجزء السفلي */
+.sp-d{width:100%;font-size:.78rem;opacity:.9;line-height:1.8;margin-top:6px}
+.sp-line{width:64px;height:2px;background:#f6c23e;border-radius:2px;margin:10px auto}
+.sp-name{font-size:1.2rem;font-weight:800;letter-spacing:.06em;color:#ffd86b;direction:ltr}
 </style>
-</head>
-<body>
+
+
+<!-- ================= HTML ================= -->
 <div id="splash"><div class="sp-in">
+
 <div class="sp-logos"><img src="IMG_20261124_111457_608.jpg" alt=""><img src="IMG_20261124_111439_814.jpg" alt=""></div>
+
+<div>
 <div class="sp-t">مراقب الأشعة فوق البنفسجية</div>
+</div>
 <div class="sp-e">UV Radiation Monitor</div>
+
 <div class="sp-sun"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="#f6c23e"/><g stroke="#f6c23e" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6"/></g></svg></div>
+
+<div class="sp-scale-w">
+<div class="sp-scale"><i class="sp-mk"></i></div>
+<div class="sp-sl"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+</div>
+
+<div class="sp-fact">
+<div><b>الأشعة فوق البنفسجية جزء من ضوء الشمس لا تراه العين</b><span>UV is part of sunlight that the eye cannot see</span></div>
+<div><b>UVA وUVB وUVC: ثلاثة أنواع بتأثيرات مختلفة</b><span>UVA, UVB and UVC: three types, different effects</span></div>
+<div><b>عندما يتجاوز المؤشر 8 تصبح الحماية ضرورية</b><span>Above index 8, protection is essential</span></div>
+</div>
+
 <div class="sp-bar"><i></i></div>
 <div class="sp-l">جاري التحميل... Loading</div>
-<div class="sp-d">قسم هندسة تقنيات الأجهزة الطبية<br>الكلية التقنية الهندسية • الجامعة الوطنية للعلوم والتكنولوجيا</div>
+
+<div class="sp-d">
+قسم هندسة تقنيات الأجهزة الطبية<br>
+الكلية التقنية الهندسية • الجامعة الوطنية للعلوم والتكنولوجيا
+<div class="sp-line"></div>
+<div class="sp-name">Ali Hussein</div>
+</div>
+
 </div></div>
-<div class="top"><div class="org">
-<img src="IMG_20261124_111457_608.jpg" alt="NUST">
-<div><b id="ou">—</b><span id="oc">—</span><br><span id="od">—</span></div>
-<img src="IMG_20261124_111439_814.jpg" alt="College">
-</div></div>
 
-<div class="wrap">
-<div class="bar">
-<h1 id="t">—<small id="st">—</small></h1>
-<div class="btns"><button id="lang">EN</button><button id="th">◐</button></div>
-</div>
 
-<div class="tabs"><button id="tb1" class="on">—</button><button id="tb2">—</button></div>
-
-<div id="p1">
-<div class="card st"><span class="dot" id="dot"></span><span id="upd">—</span></div>
-
-<div class="card hero" id="hero">
-<div class="ring">
-<svg viewBox="0 0 200 200" aria-hidden="true">
-<circle cx="100" cy="100" r="80" fill="none" stroke="var(--bd)" stroke-width="14"/>
-<circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="var(--lv,var(--mut))" stroke-width="14" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" style="transition:stroke-dashoffset .6s"/>
-</svg>
-<div class="c"><div class="val" id="uv">--</div><div class="u">UV Index</div></div>
-</div>
-<div class="lvl" id="lvl">—</div>
-<p class="msg" id="msg">—</p>
-</div>
-
-<div class="g" style="margin-bottom:12px">
-<div class="card ib sc" id="c1"><div><span class="lab" id="lt">—</span><b><bdi dir="ltr" id="tp">—</bdi></b><div class="pb"><i id="b1"></i></div></div><div class="ic">🌡️</div></div>
-<div class="card ib sc" id="c2"><div><span class="lab" id="lh">—</span><b><bdi dir="ltr" id="hu">—</bdi></b><div class="pb"><i id="b2"></i></div></div><div class="ic">💧</div></div>
-<div class="card ib sc" id="c3"><div><span class="lab" id="lp">—</span><b><bdi dir="ltr" id="pr">—</bdi></b><div class="pb"><i id="b3"></i></div></div><div class="ic">🧭</div></div>
-</div>
-
-<div class="card"><h2 id="hk">—</h2><div class="tips" id="tips"></div></div>
-
-<div class="card"><h2 id="hh">—</h2>
-<svg class="spark" viewBox="0 0 200 60" preserveAspectRatio="none"><line x1="0" y1="35" x2="200" y2="35" stroke="var(--warn)" stroke-dasharray="3 3" stroke-width=".7"/><line x1="0" y1="20" x2="200" y2="20" stroke="var(--bad)" stroke-dasharray="3 3" stroke-width=".7"/><polygon id="sa" fill="var(--ac)" opacity=".15" points=""/><polyline id="sp" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" points=""/></svg>
-</div>
-
-<div class="card"><h2 id="hl">—</h2><div class="leg" id="leg"></div></div>
-</div>
-
-<div id="p2" style="display:none"><div id="info"></div></div>
-
-<footer id="ft">—</footer>
-</div>
-
+<!-- ================= SCRIPT (حطه مباشرة بعد الـ splash) ================= -->
 <script>
-var DB="https://ultraviolet-rays-default-rtdb.firebaseio.com";
-var T={
-ar:{ou:"الجامعة الوطنية للعلوم والتكنولوجيا",oc:"الكلية التقنية الهندسية",od:"قسم هندسة تقنيات الأجهزة الطبية",t:"قياس الأشعة فوق البنفسجية",st:"قياس مباشر للأشعة والحرارة والرطوبة والضغط",tb1:"القراءات المباشرة",tb2:"عن الأشعة",lt:"الحرارة",lh:"الرطوبة",lp:"الضغط الجوي",hh:"سجل الأشعة (آخر القراءات)",hl:"مستويات التنبيه",hk:"نصائح حسب القراءات الحالية",ft:"مشروع تخرج",
-wait:"بانتظار أول قراءة من الجهاز",err:"تعذر الاتصال بالسيرفر",on:"الجهاز متصل",off:"الجهاز غير متصل، هذه آخر قراءة",w:"بانتظار البيانات",
-lv:["آمن","تنبيه","إنذار"],
-ms:["الأشعة منخفضة، لا حاجة لأي حماية.","استخدم واقي الشمس وغطِّ جسمك!","خطر! ابتعد عن الشمس فوراً."],
-lg:["أقل من 3: آمن","من 3 إلى 5: تنبيه (تحذير على الشاشة + صافرة)","5 فأكثر: إنذار (صافرة متكررة)"],
-ago:function(s){var m=Math.floor(s/60);return s<60?"قبل لحظات":m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.floor(m/60)+" ساعة":"قبل "+Math.floor(m/1440)+" يوم"}},
-en:{ou:"National University of Science and Technology",oc:"College of Engineering Technology",od:"Medical Devices Technologies Engineering Dept.",t:"UV Radiation Monitor",st:"Live UV, temperature, humidity and pressure",tb1:"Live readings",tb2:"About UV",lt:"TEMPERATURE",lh:"HUMIDITY",lp:"PRESSURE",hh:"UV history (latest readings)",hl:"Alert levels",hk:"Tips based on current readings",ft:"Graduation project",
-wait:"Waiting for the first reading from the device",err:"Cannot reach the server",on:"Device online",off:"Device offline, showing last reading",w:"Waiting for data",
-lv:["Safe","Warning","ALARM"],
-ms:["UV is low, no protection needed.","Cover up and use sunscreen!","Danger! Get out of the sun now."],
-lg:["Below 3: Safe","3 to 5: Warning (screen alert + buzzer)","5 and above: Alarm (repeating buzzer)"],
-ago:function(s){var m=Math.floor(s/60);return s<60?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}}};
-T.ar.lt="الحرارة";T.ar.lh="الرطوبة";
-var I={
-ar:{what:["ما هي الأشعة فوق البنفسجية؟","أشعة غير مرئية تصدر من الشمس، طولها الموجي بين 100 و400 نانومتر، أقصر من الضوء المرئي. لا نراها ولا نشعر بها، وقد تضرنا حتى لو كان الجو غائماً أو بارداً."],
-types:[["UVA","الأطول موجة، وهي أغلب ما يصل إلى سطح الأرض. تخترق الجلد بعمق وتسبب الشيخوخة المبكرة والتجاعيد.","#f6c23e"],["UVB","تصل منها نسبة قليلة، وتسبب حروق الشمس وسرطان الجلد، وهي أيضاً المصدر الرئيسي لتكوين فيتامين د بالجسم.","#fd7e14"],["UVC","الأخطر والأقصر موجة، لكن الغلاف الجوي يمتصها ولا تصل إلى الأرض. تُنتج صناعياً لأغراض التعقيم.","#8b5cf6"]],
-ben:["فوائدها",[["☀️","تساعد الجلد على تكوين فيتامين د المهم للعظام والمناعة."],["🩺","تُستخدم بالعلاج الضوئي لبعض الأمراض الجلدية مثل الصدفية والبهاق."],["🧪","تقتل الجراثيم والفيروسات، ولهذا تُستخدم بتعقيم الأدوات والهواء والماء."]]],
-harm:["أضرارها",[["🔥","حروق الشمس واحمرار الجلد."],["👵","الشيخوخة المبكرة للجلد والتجاعيد والبقع."],["⚠️","زيادة خطر الإصابة بسرطان الجلد مع التعرض الطويل."],["👁️","أذى العين: التهاب القرنية وإعتام العدسة (الماء الأبيض)."],["🛡️","إضعاف مؤقت لمناعة الجلد."]]],
-med:["ارتباطها بالأجهزة الطبية","في هندسة تقنيات الأجهزة الطبية تظهر الأشعة فوق البنفسجية بأجهزة العلاج الضوئي (Phototherapy)، وأجهزة تعقيم الأدوات والغرف، وبحساسات UV التي تقيس الجرعة وتحمي المرضى والعاملين. ومشروعنا يستخدم حساس UV لقياس الشدة وتنبيه الناس."],
-sc:["مؤشر الأشعة فوق البنفسجية (WHO)",[["#1cc88a","0 - 2","منخفض"],["#f6c23e","3 - 5","متوسط"],["#fd7e14","6 - 7","مرتفع"],["#e74a3b","8 - 10","مرتفع جداً"],["#8b5cf6","11 فأكثر","شديد"]],"جهازنا يطلق التنبيه عند 3 والإنذار عند 5، وهذه حدود المشروع."],
-fx:["معلومات مفيدة",[["☁️","الغيوم لا توقف الأشعة بالكامل، فقد يبقى جزء كبير منها."],["🌡️","الأشعة ليست حرارة: قد يكون الجو بارداً والمؤشر مرتفعاً."],["🏖️","الماء والرمل والثلج تعكس الأشعة وتزيد التعرض."],["🕙","الذروة تكون بين 10 صباحاً و4 عصراً."],["🧴","يُعاد وضع واقي الشمس كل ساعتين تقريباً."]]],
-nt:"معلومات توعوية عامة وليست نصيحة طبية."},
-en:{what:["What is ultraviolet radiation?","Invisible rays from the sun with wavelengths between 100 and 400 nm, shorter than visible light. We cannot see or feel them, and they can harm us even on cloudy or cool days."],
-types:[["UVA","The longest wavelength and most of the UV reaching the ground. It penetrates deep into the skin and causes early aging and wrinkles.","#f6c23e"],["UVB","A smaller share reaches us. It causes sunburn and skin cancer, and it is also the main source of vitamin D in the body.","#fd7e14"],["UVC","The most dangerous and shortest, but the atmosphere absorbs it so it does not reach the ground. It is produced artificially for sterilization.","#8b5cf6"]],
-ben:["Benefits",[["☀️","Helps the skin make vitamin D, important for bones and immunity."],["🩺","Used in phototherapy for some skin diseases such as psoriasis and vitiligo."],["🧪","Kills germs and viruses, so it is used to sterilize tools, air and water."]]],
-harm:["Harms",[["🔥","Sunburn and red skin."],["👵","Early skin aging, wrinkles and spots."],["⚠️","Higher risk of skin cancer after long exposure."],["👁️","Eye damage: corneal inflammation and cataracts."],["🛡️","Temporary weakening of the skin's immunity."]]],
-med:["Link to medical devices","In medical devices technology, UV appears in phototherapy devices, tool and room sterilizers, and UV sensors that measure dose and protect patients and staff. Our project uses a UV sensor to measure intensity and warn people."],
-sc:["UV Index (WHO)",[["#1cc88a","0 - 2","Low"],["#f6c23e","3 - 5","Moderate"],["#fd7e14","6 - 7","High"],["#e74a3b","8 - 10","Very high"],["#8b5cf6","11+","Extreme"]],"Our device warns at 3 and sets off the alarm at 5. These are the project's limits."],
-fx:["Good to know",[["☁️","Clouds do not block UV completely; a large part can still pass."],["🌡️","UV is not heat: it can be cool and the index still high."],["🏖️","Water, sand and snow reflect UV and increase exposure."],["🕙","The peak is between 10 am and 4 pm."],["🧴","Reapply sunscreen about every 2 hours."]]],
-nt:"General awareness information, not medical advice."}};
-var TP=[
-{c:function(d){return d.uv<3},i:"😎",k:"o",ar:"الأشعة منخفضة، لا حاجة لحماية خاصة",en:"UV is low, no special protection needed"},
-{c:function(d){return d.uv>=5},i:"🏠",k:"b",ar:"تجنب الخروج وقت الذروة (10 صباحاً - 4 عصراً)",en:"Avoid going out at peak hours (10 am - 4 pm)"},
-{c:function(d){return d.uv>=5},i:"👕",k:"b",ar:"البس ملابس بأكمام طويلة",en:"Wear long-sleeved clothes"},
-{c:function(d){return d.uv>=3},i:"🧴",k:"w",ar:"ضع واقي الشمس SPF 30 أو أكثر",en:"Apply SPF 30+ sunscreen"},
-{c:function(d){return d.uv>=3},i:"🕶️",k:"w",ar:"البس نظارة شمسية",en:"Wear sunglasses"},
-{c:function(d){return d.uv>=3},i:"🧢",k:"w",ar:"غطِّ رأسك بقبعة",en:"Cover your head with a hat"},
-{c:function(d){return d.uv>=3},i:"🌳",k:"w",ar:"ابقَ بالظل قدر الإمكان",en:"Stay in the shade when possible"},
-{c:function(d){return d.temp!=null&&d.temp>=42},i:"🥵",k:"b",ar:"خطر ضربة شمس: استرح بمكان بارد فوراً",en:"Heatstroke risk: rest somewhere cool now"},
-{c:function(d){return d.temp!=null&&d.temp>=35},i:"💧",k:"w",ar:"اشرب ماءً بكثرة",en:"Drink plenty of water"},
-{c:function(d){return d.temp!=null&&d.temp>=35},i:"❄️",k:"w",ar:"ابقَ بمكان بارد أو مكيّف",en:"Stay somewhere cool or air-conditioned"},
-{c:function(d){return d.hum!=null&&d.hum>=70},i:"💦",k:"w",ar:"رطوبة عالية: الجسم يبرد ببطء، خذ استراحات",en:"High humidity: the body cools slowly, take breaks"},
-{c:function(d){return d.hum!=null&&d.hum<=25},i:"🌵",k:"w",ar:"هواء جاف: رطّب بشرتك واشرب ماء",en:"Dry air: moisturize your skin and drink water"}];
-var L="ar",d=null,h=[],bad=false,C=["--ok","--warn","--bad"];
-function $(i){return document.getElementById(i)}
-function lv(v){return v>=5?2:v>=3?1:0}
-function pb(n,pct,c){$("b"+n).style.width=Math.max(0,Math.min(100,pct))+"%";$("b"+n).style.background="var("+c+")";$("c"+n).style.setProperty("--sc","var("+c+")")}
-function draw(){
-var s=T[L],r=document.documentElement;
-r.lang=L;r.dir=L=="ar"?"rtl":"ltr";
-$("lang").textContent=L=="ar"?"EN":"ع";
-["ou","oc","od","lt","lh","lp","hh","hl","ft","tb1","tb2"].forEach(function(i){$(i).textContent=s[i]});
-$("t").childNodes[0].nodeValue=s.t;$("st").textContent=s.st;
-var has=!!d&&typeof d.uv=="number",k=has?lv(d.uv):-1;
-var on=has&&d.ts&&(Date.now()-d.ts)<300000;
-$("hero").style.setProperty("--lv","var("+(k<0?"--mut":C[k])+")");
-$("hero").className="card hero"+(k==2&&on?" alarm":"");
-$("uv").textContent=has?d.uv.toFixed(1):"--";
-$("lvl").textContent=k<0?s.w:s.lv[k];
-$("msg").textContent=k<0?"":s.ms[k];
-$("arc").style.strokeDashoffset=has?502.65*(1-Math.min(d.uv,11)/11):502.65;
-var ht=has&&d.temp!=null,hh=has&&d.hum!=null,hp=has&&d.press!=null;
-$("tp").textContent=ht?Number(d.temp).toFixed(1)+"°C":"—";
-$("hu").textContent=hh?Math.round(d.hum)+"%":"—";
-$("pr").textContent=hp?Math.round(d.press)+" hPa":"—";
-pb(1,ht?d.temp*2:0,!ht?"--mut":d.temp>=42?"--bad":d.temp>=35?"--warn":"--ok");
-pb(2,hh?d.hum:0,!hh?"--mut":(d.hum>=70||d.hum<=25)?"--warn":"--ok");
-pb(3,hp?(d.press-950):0,hp?"--ac":"--mut");
-$("upd").textContent=bad?s.err:!has?s.wait:(on?s.on:s.off)+(d.ts?" • "+s.ago((Date.now()-d.ts)/1000):"");
-$("dot").style.background=on?"var(--ok)":"var(--mut)";
-$("leg").innerHTML=s.lg.map(function(x,i){return '<div><i class="k" style="background:var('+C[i]+')"></i>'+x+'</div>'}).join("");
-var tl=has?TP.filter(function(t){return t.c(d)}):[];
-tl.sort(function(a,b){return "bwo".indexOf(a.k)-"bwo".indexOf(b.k)});
-$("hk").textContent=s.hk;
-$("tips").innerHTML=tl.length?tl.map(function(t){return '<div class="tip '+t.k+'"><i>'+t.i+'</i>'+t[L]+'</div>'}).join(""):'<div class="msg">'+s.w+'</div>';
-var a=h.length?h:(has?[d.uv,d.uv]:[]);
-if(a.length==1)a=[a[0],a[0]];
-var p=a.map(function(v,i){return (i*200/(a.length-1)).toFixed(1)+","+(58-Math.min(v,11)/11*54).toFixed(1)}).join(" ");
-$("sp").setAttribute("points",p);
-$("sa").setAttribute("points",a.length?p+" 200,60 0,60":"");
-}
-function sec(t,c,b){return '<div class="card ib" style="--sc:'+c+'"><h2>'+t+'</h2>'+b+'</div>'}
-function li(a){return a.map(function(x){return '<div class="li"><i>'+x[0]+'</i><span>'+x[1]+'</span></div>'}).join("")}
-var ART='<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="168" cy="26" r="14" fill="#f6c23e"/><g stroke="#f6c23e" stroke-width="3" stroke-linecap="round"><path d="M168 4v6M168 42v6M146 26h6M184 26h6M152 10l4 4M180 38l4 4M184 10l-4 4M156 38l-4 4"/></g><path d="M38 58a46 46 0 0 1 92 0z" fill="#4e73df"/><path d="M84 58v38" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="68" r="7" fill="#fd7e14"/><path d="M100 76v16M100 82l-8 7M100 82l8 7M100 92l-6 12M100 92l6 12" stroke="#fd7e14" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M10 106h180" stroke="var(--bd)" stroke-width="3" stroke-linecap="round"/></svg>';
-function info(){var s=I[L];
-$("info").innerHTML='<div class="card hero2">'+ART+'<h2>'+s.what[0]+'</h2><p class="msg">'+s.what[1]+'</p></div>'
-+s.types.map(function(x){r
+(function(){
+  var s=document.getElementById("splash");
+  function hide(){ if(s) s.classList.add("out"); }
+  if(s) s.addEventListener("click",hide);
+  setTimeout(hide,6000);
+})();
+</script>

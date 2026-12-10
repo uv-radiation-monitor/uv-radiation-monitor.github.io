@@ -60,54 +60,9 @@ h2{font-size:.95rem;margin:0 0 8px;color:var(--ac)}
 .hero2{text-align:center}
 .hero2 svg{width:100%;max-width:260px}
 footer{text-align:center;color:var(--mut);font-size:.75rem;padding:6px 0 16px}
-.clock{text-align:center;padding:10px 14px}
-.ck-t{font-size:1.9rem;font-weight:800;color:var(--ac);line-height:1.2;font-variant-numeric:tabular-nums;direction:ltr}
-.ck-d{font-size:.88rem;color:var(--mut)}
-.u2{display:block;font-size:.78rem;color:var(--mut);margin-top:2px}
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 45%,#4a70dd 0%,#3358b8 45%,#283b8b 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
-#splash.out{opacity:0;pointer-events:none}
-.sp-in{max-width:380px;width:100%}
-.sp-logos{display:flex;justify-content:center;gap:16px;margin-bottom:22px;direction:ltr}
-.sp-logos img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:18px;padding:5px;animation:pop .7s both}
-.sp-logos img+img{animation-delay:.15s}
-@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-.sp-t{font-size:1.65rem;font-weight:800;line-height:1.3}
-.sp-e{font-family:Georgia,'Times New Roman',serif;opacity:.85;font-size:1rem;margin:2px 0 14px}
-.sp-sun{position:relative;width:96px;height:96px;margin:6px auto 20px}
-.sp-sun:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);animation:pulse 2.4s ease-in-out infinite}
-.sp-sun svg{width:100%;height:100%;display:block}
-.sp-sun g{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
-@keyframes pulse{50%{transform:scale(1.12);opacity:.5}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sp-scale{position:relative;margin:0 auto;direction:ltr}
-.sp-seg{display:flex;height:10px;border-radius:9px;overflow:hidden}
-.sp-seg i{display:block;height:100%}
-.sp-mk{position:absolute;top:-9px;left:0;width:9px;height:28px;border-radius:6px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9);animation:mk 2.4s ease-in-out forwards}
-@keyframes mk{to{left:calc(100% - 9px)}}
-.sp-num{position:relative;height:20px;margin-top:8px;font-family:Georgia,'Times New Roman',serif;font-size:.8rem;opacity:.9}
-.sp-num span{position:absolute;transform:translateX(-50%)}
-.sp-bar{height:8px;background:rgba(255,255,255,.3);border-radius:9px;margin:26px auto 8px;overflow:hidden;direction:ltr}
-.sp-bar i{display:block;height:100%;width:0;background:#f6c23e;border-radius:9px;animation:fill 2.4s ease-out forwards}
-@keyframes fill{to{width:100%}}
-.sp-l{font-size:.85rem;opacity:.9}
-.sp-d{font-size:.78rem;opacity:.9;margin-top:22px;line-height:1.8}
-.sp-hr{width:60px;height:2px;background:#e6c35c;margin:20px auto 14px}
-.sp-n{font-family:Georgia,'Times New Roman',serif;color:#e6c35c;font-size:1.5rem;letter-spacing:2px;font-weight:600}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sp-in">
-<div class="sp-logos"><img src="IMG_20261124_111457_608.jpg" alt=""><img src="IMG_20261124_111439_814.jpg" alt=""></div>
-<div class="sp-t">مراقب الأشعة فوق البنفسجية</div>
-<div class="sp-e">UV Radiation Monitor</div>
-<div class="sp-sun"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle cx="48" cy="48" r="17" fill="#f6c23e"/><g stroke="#f6c23e" stroke-width="5" stroke-linecap="round"><path d="M48 14v9M48 73v9M14 48h9M73 48h9M24 24l6 6M66 66l6 6M72 24l-6 6M30 66l-6 6"/></g></svg></div>
-<div class="sp-scale"><div class="sp-seg"><i style="width:27%;background:#1cc88a"></i><i style="width:27%;background:#f6c23e"></i><i style="width:18%;background:#fd7e14"></i><i style="width:18%;background:#e74a3b"></i><i style="width:10%;background:#8b5cf6"></i></div><div class="sp-mk"></div><div class="sp-num"><span style="left:0;transform:none">0</span><span style="left:27%">3</span><span style="left:54%">6</span><span style="left:72%">8</span><span style="right:0;transform:none">11+</span></div></div>
-<div class="sp-bar"><i></i></div>
-<div class="sp-l">جاري التحميل... Loading</div>
-<div class="sp-d">قسم هندسة تقنيات الأجهزة الطبية<br>الكلية التقنية الهندسية • الجامعة الوطنية للعلوم والتكنولوجيا</div>
-<div class="sp-hr"></div>
-<div class="sp-n">Ali Hussein</div>
-</div></div>
 <div class="top"><div class="org">
 <img src="IMG_20261124_111457_608.jpg" alt="NUST">
 <div><b id="ou">—</b><span id="oc">—</span><br><span id="od">—</span></div>
@@ -120,12 +75,10 @@ footer{text-align:center;color:var(--mut);font-size:.75rem;padding:6px 0 16px}
 <div class="btns"><button id="lang">EN</button><button id="th">◐</button></div>
 </div>
 
-<div class="card clock"><div class="ck-t" id="ckt">--:--:--</div><div class="ck-d" id="ckd">—</div></div>
-
 <div class="tabs"><button id="tb1" class="on">—</button><button id="tb2">—</button></div>
 
 <div id="p1">
-<div class="card st"><span class="dot" id="dot"></span><span><span id="upd">—</span><span class="u2" id="upd2"></span></span></div>
+<div class="card st"><span class="dot" id="dot"></span><span id="upd">—</span></div>
 
 <div class="card hero" id="hero">
 <div class="ring">
@@ -162,13 +115,13 @@ footer{text-align:center;color:var(--mut);font-size:.75rem;padding:6px 0 16px}
 <script>
 var DB="https://ultraviolet-rays-default-rtdb.firebaseio.com";
 var T={
-ar:{ou:"الجامعة الوطنية للعلوم والتكنولوجيا",oc:"الكلية التقنية الهندسية",od:"قسم هندسة تقنيات الأجهزة الطبية",t:"قياس الأشعة فوق البنفسجية",st:"قياس مباشر للأشعة والحرارة والرطوبة والضغط",tb1:"القراءات المباشرة",tb2:"عن الأشعة",lt:"الحرارة",lh:"الرطوبة",lp:"الضغط الجوي",hh:"سجل الأشعة (آخر القراءات)",hl:"مستويات التنبيه",hk:"نصائح حسب القراءات الحالية",lr:"آخر قراءة",ft:"مشروع تخرج",
+ar:{ou:"الجامعة الوطنية للعلوم والتكنولوجيا",oc:"الكلية التقنية الهندسية",od:"قسم هندسة تقنيات الأجهزة الطبية",t:"قياس الأشعة فوق البنفسجية",st:"قياس مباشر للأشعة والحرارة والرطوبة والضغط",tb1:"القراءات المباشرة",tb2:"عن الأشعة",lt:"الحرارة",lh:"الرطوبة",lp:"الضغط الجوي",hh:"سجل الأشعة (آخر القراءات)",hl:"مستويات التنبيه",hk:"نصائح حسب القراءات الحالية",ft:"مشروع تخرج",
 wait:"بانتظار أول قراءة من الجهاز",err:"تعذر الاتصال بالسيرفر",on:"الجهاز متصل",off:"الجهاز غير متصل، هذه آخر قراءة",w:"بانتظار البيانات",
 lv:["آمن","تنبيه","إنذار"],
 ms:["الأشعة منخفضة، لا حاجة لأي حماية.","استخدم واقي الشمس وغطِّ جسمك!","خطر! ابتعد عن الشمس فوراً."],
 lg:["أقل من 3: آمن","من 3 إلى 5: تنبيه (تحذير على الشاشة + صافرة)","5 فأكثر: إنذار (صافرة متكررة)"],
 ago:function(s){var m=Math.floor(s/60);return s<60?"قبل لحظات":m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.floor(m/60)+" ساعة":"قبل "+Math.floor(m/1440)+" يوم"}},
-en:{ou:"National University of Science and Technology",oc:"College of Engineering Technology",od:"Medical Devices Technologies Engineering Dept.",t:"UV Radiation Monitor",st:"Live UV, temperature, humidity and pressure",tb1:"Live readings",tb2:"About UV",lt:"TEMPERATURE",lh:"HUMIDITY",lp:"PRESSURE",hh:"UV history (latest readings)",hl:"Alert levels",hk:"Tips based on current readings",lr:"Last reading",ft:"Graduation project",
+en:{ou:"National University of Science and Technology",oc:"College of Engineering Technology",od:"Medical Devices Technologies Engineering Dept.",t:"UV Radiation Monitor",st:"Live UV, temperature, humidity and pressure",tb1:"Live readings",tb2:"About UV",lt:"TEMPERATURE",lh:"HUMIDITY",lp:"PRESSURE",hh:"UV history (latest readings)",hl:"Alert levels",hk:"Tips based on current readings",ft:"Graduation project",
 wait:"Waiting for the first reading from the device",err:"Cannot reach the server",on:"Device online",off:"Device offline, showing last reading",w:"Waiting for data",
 lv:["Safe","Warning","ALARM"],
 ms:["UV is low, no protection needed.","Cover up and use sunscreen!","Danger! Get out of the sun now."],
@@ -209,10 +162,6 @@ var L="ar",d=null,h=[],bad=false,C=["--ok","--warn","--bad"];
 function $(i){return document.getElementById(i)}
 function lv(v){return v>=5?2:v>=3?1:0}
 function pb(n,pct,c){$("b"+n).style.width=Math.max(0,Math.min(100,pct))+"%";$("b"+n).style.background="var("+c+")";$("c"+n).style.setProperty("--sc","var("+c+")")}
-function loc(){return L=="ar"?"ar-IQ-u-nu-latn":"en-GB"}
-function tick(){var n=new Date();
-$("ckt").textContent=n.toLocaleTimeString(L=="ar"?"ar-IQ-u-nu-latn":"en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
-$("ckd").textContent=n.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function draw(){
 var s=T[L],r=document.documentElement;
 r.lang=L;r.dir=L=="ar"?"rtl":"ltr";
@@ -221,4 +170,55 @@ $("lang").textContent=L=="ar"?"EN":"ع";
 $("t").childNodes[0].nodeValue=s.t;$("st").textContent=s.st;
 var has=!!d&&typeof d.uv=="number",k=has?lv(d.uv):-1;
 var on=has&&d.ts&&(Date.now()-d.ts)<300000;
-$("hero").style.setProperty("--lv","var("+(k<0?"--mut":C[k
+$("hero").style.setProperty("--lv","var("+(k<0?"--mut":C[k])+")");
+$("hero").className="card hero"+(k==2&&on?" alarm":"");
+$("uv").textContent=has?d.uv.toFixed(1):"--";
+$("lvl").textContent=k<0?s.w:s.lv[k];
+$("msg").textContent=k<0?"":s.ms[k];
+$("arc").style.strokeDashoffset=has?502.65*(1-Math.min(d.uv,11)/11):502.65;
+var ht=has&&d.temp!=null,hh=has&&d.hum!=null,hp=has&&d.press!=null;
+$("tp").textContent=ht?Number(d.temp).toFixed(1)+"°C":"—";
+$("hu").textContent=hh?Math.round(d.hum)+"%":"—";
+$("pr").textContent=hp?Math.round(d.press)+" hPa":"—";
+pb(1,ht?d.temp*2:0,!ht?"--mut":d.temp>=42?"--bad":d.temp>=35?"--warn":"--ok");
+pb(2,hh?d.hum:0,!hh?"--mut":(d.hum>=70||d.hum<=25)?"--warn":"--ok");
+pb(3,hp?(d.press-950):0,hp?"--ac":"--mut");
+$("upd").textContent=bad?s.err:!has?s.wait:(on?s.on:s.off)+(d.ts?" • "+s.ago((Date.now()-d.ts)/1000):"");
+$("dot").style.background=on?"var(--ok)":"var(--mut)";
+$("leg").innerHTML=s.lg.map(function(x,i){return '<div><i class="k" style="background:var('+C[i]+')"></i>'+x+'</div>'}).join("");
+var tl=has?TP.filter(function(t){return t.c(d)}):[];
+tl.sort(function(a,b){return "bwo".indexOf(a.k)-"bwo".indexOf(b.k)});
+$("hk").textContent=s.hk;
+$("tips").innerHTML=tl.length?tl.map(function(t){return '<div class="tip '+t.k+'"><i>'+t.i+'</i>'+t[L]+'</div>'}).join(""):'<div class="msg">'+s.w+'</div>';
+var a=h.length?h:(has?[d.uv,d.uv]:[]);
+if(a.length==1)a=[a[0],a[0]];
+var p=a.map(function(v,i){return (i*200/(a.length-1)).toFixed(1)+","+(58-Math.min(v,11)/11*54).toFixed(1)}).join(" ");
+$("sp").setAttribute("points",p);
+$("sa").setAttribute("points",a.length?p+" 200,60 0,60":"");
+}
+function sec(t,c,b){return '<div class="card ib" style="--sc:'+c+'"><h2>'+t+'</h2>'+b+'</div>'}
+function li(a){return a.map(function(x){return '<div class="li"><i>'+x[0]+'</i><span>'+x[1]+'</span></div>'}).join("")}
+var ART='<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="168" cy="26" r="14" fill="#f6c23e"/><g stroke="#f6c23e" stroke-width="3" stroke-linecap="round"><path d="M168 4v6M168 42v6M146 26h6M184 26h6M152 10l4 4M180 38l4 4M184 10l-4 4M156 38l-4 4"/></g><path d="M38 58a46 46 0 0 1 92 0z" fill="#4e73df"/><path d="M84 58v38" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="68" r="7" fill="#fd7e14"/><path d="M100 76v16M100 82l-8 7M100 82l8 7M100 92l-6 12M100 92l6 12" stroke="#fd7e14" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M10 106h180" stroke="var(--bd)" stroke-width="3" stroke-linecap="round"/></svg>';
+function info(){var s=I[L];
+$("info").innerHTML='<div class="card hero2">'+ART+'<h2>'+s.what[0]+'</h2><p class="msg">'+s.what[1]+'</p></div>'
++s.types.map(function(x){return sec(x[0],x[2],'<p class="msg" style="margin:0">'+x[1]+'</p>')}).join("")
++sec(s.ben[0],"var(--ok)",li(s.ben[1]))
++sec(s.harm[0],"var(--bad)",li(s.harm[1]))
++sec(s.med[0],"var(--ac)",'<p class="msg" style="margin:0">'+s.med[1]+'</p>')
++sec(s.sc[0],"var(--warn)",s.sc[1].map(function(x){return '<div class="li"><i class="chip" style="background:'+x[0]+'"></i><span><b>'+x[1]+'</b> &nbsp;'+x[2]+'</span></div>'}).join("")+'<p class="msg">'+s.sc[2]+'</p>')
++sec(s.fx[0],"#36b9cc",li(s.fx[1]))
++'<p class="msg" style="text-align:center">'+s.nt+'</p>';
+}
+function tab(n){$("p1").style.display=n==1?"block":"none";$("p2").style.display=n==2?"block":"none";$("tb1").className=n==1?"on":"";$("tb2").className=n==2?"on":"";window.scrollTo(0,0)}
+function load(){
+fetch(DB+"/uv.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){d=j;bad=false;
+return fetch(DB+"/history.json?orderBy="+encodeURIComponent('"$key"')+"&limitToLast=20",{cache:"no-store"})}).then(function(r){return r.json()}).then(function(o){
+h=o?Object.keys(o).sort().map(function(k){return o[k].uv}):[];draw()}).catch(function(){bad=true;draw()});
+}
+$("tb1").onclick=function(){tab(1)};$("tb2").onclick=function(){tab(2)};
+$("lang").onclick=function(){L=L=="ar"?"en":"ar";draw();info()};
+$("th").onclick=function(){var r=document.documentElement;r.setAttribute("data-theme",r.getAttribute("data-theme")=="dark"?"light":"dark")};
+draw();info();load();setInterval(load,5000);
+</script>
+</body>
+</html>
